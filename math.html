@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyRumath - Buku Saku Bangun Datar SD</title>
+  <!-- Google Fonts: Fredoka & Nunito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#141e38',
+            navyLight: '#1f2e54',
+            coral: '#ff6b6b',
+            sun: '#ffd166',
+            sky: '#4cc9f0',
+            mint: '#38d39f',
+            orange: '#ff9f43',
+            purple: '#a29bfe',
+            cream: '#fffdf7'
+          },
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            body: ['Nunito', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: #fffdf7;
+      color: #141e38;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.4; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+    .animate-float {
+      animation: floatSlow 3.5s ease-in-out infinite;
+    }
+    .animate-twinkle {
+      animation: twinkle 2.2s ease-in-out infinite;
+    }
+    .card-pop {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card-pop:hover {
+      transform: translateY(-4px);
+    }
+    .confetti-piece {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      top: -12px;
+      z-index: 9999;
+      border-radius: 3px;
+      pointer-events: none;
+      animation: fall linear forwards;
+    }
+    @keyframes fall {
+      to {
+        transform: translateY(105vh) rotate(720deg);
+        opacity: 0.2;
+      }
+    }
+    /* Custom scrollbar for table */
+    .table-wrap::-webkit-scrollbar {
+      height: 6px;
+    }
+    .table-wrap::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-cream text-navy antialiased">
+
+  <!-- ================= HERO / COVER ================= -->
+  <header class="relative bg-navy text-white overflow-hidden pt-10 pb-14 px-4 sm:px-6 lg:px-8 rounded-b-[2.5rem] shadow-xl">
+    <!-- Decorative Stars -->
+    <svg class="absolute top-6 left-8 w-6 h-6 text-sun animate-twinkle" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2l2.6 6.4L21 11l-6.4 2.6L12 20l-2.6-6.4L3 11l6.4-2.6L12 2z"/>
+    </svg>
+    <svg class="absolute top-16 right-12 w-5 h-5 text-sky animate-twinkle" style="animation-delay:0.8s" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2l2.6 6.4L21 11l-6.4 2.6L12 20l-2.6-6.4L3 11l6.4-2.6L12 2z"/>
+    </svg>
+    <svg class="absolute bottom-24 left-10 w-4 h-4 text-mint animate-twinkle" style="animation-delay:1.2s" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2l2.6 6.4L21 11l-6.4 2.6L12 20l-2.6-6.4L3 11l6.4-2.6L12 2z"/>
+    </svg>
+
+    <div class="max-w-5xl mx-auto text-center relative z-10">
+      <span class="inline-flex items-center gap-2 bg-navyLight border border-white/15 text-sun px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold tracking-wider uppercase mb-5">
+        ✨ Buku Saku Anak SD
+      </span>
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight">
+        <span class="text-sky">My</span><span class="text-sun">Rumath</span>
+        <span class="block text-2xl sm:text-3xl lg:text-4xl mt-2 text-white font-semibold">
+          Rumus Bangun Datar
+        </span>
+      </h1>
+      <p class="mt-4 max-w-2xl mx-auto text-base sm:text-lg text-slate-200 font-semibold">
+        Mudah dipahami, berwarna, dan penuh contoh soal cerita sehari-hari
+      </p>
+
+      <div class="mt-7">
+        <a href="#peta-petualangan"
+           class="inline-flex items-center gap-2 bg-sun hover:bg-amber-300 text-navy font-display font-bold text-lg px-8 py-3.5 rounded-full shadow-lg shadow-sun/30 transition transform hover:scale-105 active:scale-95">
+          🚀 Mulai Belajar
+        </a>
+      </div>
+
+      <!-- Hero Mascots on Clouds SVG -->
+      <div class="mt-8 max-w-xl mx-auto animate-float">
+        <svg viewBox="0 0 560 200" class="w-full h-auto drop-shadow-lg" role="img" aria-label="Karakter bangun datar lucu di atas awan">
+          <!-- Twinkling mini stars -->
+          <path d="M125 40 l4 10 l10 4 l-10 4 l-4 10 l-4-10 l-10-4 l10-4z" fill="#ffd166"/>
+          <path d="M390 35 l3.5 8.5 l8.5 3.5 l-8.5 3.5 l-3.5 8.5 l-3.5-8.5 l-8.5-3.5 l8.5-3.5z" fill="#ffd166"/>
+          <circle cx="270" cy="30" r="4" fill="#fff"/>
+          <circle cx="465" cy="70" r="4" fill="#ffd166"/>
+          <circle cx="65" cy="85" r="3.5" fill="#ffd166"/>
+
+          <!-- Red Square Mascot -->
+          <g transform="translate(80, 62)">
+            <rect x="0" y="0" width="76" height="76" rx="14" fill="#ff5d6c" stroke="#d93b4b" stroke-width="3"/>
+            <rect x="8" y="8" width="60" height="16" rx="8" fill="#ff8591" opacity="0.45"/>
+            <!-- Arms -->
+            <path d="M0 44 Q-14 52 -10 64" stroke="#d93b4b" stroke-width="6" stroke-linecap="round" fill="none"/>
+            <path d="M76 44 Q90 52 86 64" stroke="#d93b4b" stroke-width="6" stroke-linecap="round" fill="none"/>
+            <!-- Eyes & Smile -->
+            <circle cx="24" cy="36" r="4.5" fill="#2d1418"/>
+            <circle cx="52" cy="36" r="4.5" fill="#2d1418"/>
+            <circle cx="17" cy="44" r="5" fill="#ff9aa2" opacity="0.8"/>
+            <circle cx="59" cy="44" r="5" fill="#ff9aa2" opacity="0.8"/>
+            <path d="M31 44 Q38 53 45 44" stroke="#2d1418" stroke-width="3" stroke-linecap="round" fill="none"/>
+          </g>
+
+          <!-- Yellow Triangle Mascot -->
+          <g transform="translate(178, 52)">
+            <path d="M48 6 L92 84 Q96 92 86 92 L10 92 Q0 92 4 84 Z" fill="#ffd166" stroke="#e0a82e" stroke-width="3" stroke-linejoin="round"/>
+            <!-- Happy Arms -->
+            <path d="M18 58 Q0 42 -2 32" stroke="#e0a82e" stroke-width="6" stroke-linecap="round" fill="none"/>
+            <path d="M78 58 Q96 42 98 32" stroke="#e0a82e" stroke-width="6" stroke-linecap="round" fill="none"/>
+            <!-- Eyes & Mouth -->
+            <path d="M31 54 Q36 47 41 54" stroke="#3b2600" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+            <path d="M55 54 Q60 47 65 54" stroke="#3b2600" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+            <circle cx="28" cy="64" r="5" fill="#ff8a7a" opacity="0.7"/>
+            <circle cx="68" cy="64" r="5" fill="#ff8a7a" opacity="0.7"/>
+            <path d="M41 62 Q48 75 55 62 Z" fill="#3b2600"/>
+          </g>
+
+          <!-- Blue Circle Mascot -->
+          <g transform="translate(294, 58)">
+            <circle cx="42" cy="42" r="40" fill="#4cc9f0" stroke="#2b9fc4" stroke-width="3"/>
+            <ellipse cx="28" cy="22" rx="14" ry="7" fill="#8be0fa" opacity="0.55" transform="rotate(-20 28 22)"/>
+            <path d="M4 50 Q-10 58 -6 68" stroke="#2b9fc4" stroke-width="6" stroke-linecap="round" fill="none"/>
+            <path d="M80 50 Q94 58 90 68" stroke="#2b9fc4" stroke-width="6" stroke-linecap="round" fill="none"/>
+            <circle cx="28" cy="39" r="4.5" fill="#0d2a38"/>
+            <circle cx="56" cy="39" r="4.5" fill="#0d2a38"/>
+            <circle cx="21" cy="48" r="5" fill="#ff9aa2" opacity="0.75"/>
+            <circle cx="63" cy="48" r="5" fill="#ff9aa2" opacity="0.75"/>
+            <path d="M35 48 Q42 56 49 48" stroke="#0d2a38" stroke-width="3" stroke-linecap="round" fill="none"/>
+          </g>
+
+          <!-- Green Diamond Mascot -->
+          <g transform="translate(396, 56)">
+            <rect x="10" y="10" width="64" height="64" rx="12" fill="#38d39f" stroke="#22a57a" stroke-width="3" transform="rotate(45 42 42)"/>
+            <circle cx="30" cy="40" r="4.5" fill="#0c2f23"/>
+            <circle cx="54" cy="40" r="4.5" fill="#0c2f23"/>
+            <circle cx="22" cy="48" r="4.5" fill="#ff9aa2" opacity="0.75"/>
+            <circle cx="62" cy="48" r="4.5" fill="#ff9aa2" opacity="0.75"/>
+            <path d="M35 48 Q42 55 49 48" stroke="#0c2f23" stroke-width="3" stroke-linecap="round" fill="none"/>
+          </g>
+
+          <!-- Fluffy Clouds -->
+          <g fill="#f1f7fd">
+            <circle cx="88" cy="154" r="30"/>
+            <circle cx="132" cy="144" r="36"/>
+            <circle cx="182" cy="150" r="32"/>
+            <circle cx="230" cy="154" r="30"/>
+            <circle cx="282" cy="146" r="36"/>
+            <circle cx="338" cy="148" r="34"/>
+            <circle cx="394" cy="146" r="36"/>
+            <circle cx="448" cy="152" r="32"/>
+            <circle cx="484" cy="156" r="26"/>
+            <rect x="86" y="146" width="400" height="40" rx="20"/>
+          </g>
+          <g fill="#ffffff">
+            <circle cx="94" cy="150" r="26"/>
+            <circle cx="138" cy="140" r="32"/>
+            <circle cx="188" cy="146" r="28"/>
+            <circle cx="236" cy="150" r="26"/>
+            <circle cx="288" cy="142" r="32"/>
+            <circle cx="344" cy="144" r="30"/>
+            <circle cx="400" cy="142" r="32"/>
+            <circle cx="452" cy="148" r="28"/>
+            <rect x="92" y="144" width="380" height="32" rx="16"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16 py-12">
+
+    <!-- ================= 2. PETA PETUALANGAN ================= -->
+    <section id="peta-petualangan" class="scroll-mt-8">
+      <div class="text-center mb-8">
+        <span class="inline-block bg-purple/20 text-purple-900 font-bold text-xs uppercase tracking-wider px-3.5 py-1 rounded-full mb-2">
+          Navigasi Cepat
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-navy">Peta Petualangan</h2>
+        <p class="text-slate-600 font-semibold mt-1">Pilih bagian yang ingin kamu pelajari dulu!</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <a href="#konsep-dasar" class="card-pop flex items-center gap-4 bg-white border-2 border-coral/30 hover:border-coral rounded-2xl p-4 shadow-sm">
+          <div class="w-12 h-12 shrink-0 rounded-2xl bg-coral text-white font-display font-bold text-xl flex items-center justify-center shadow">1</div>
+          <div>
+            <h3 class="font-display font-bold text-lg text-navy">Keliling vs Luas</h3>
+            <p class="text-sm text-slate-500 font-semibold">Jangan sampai tertukar!</p>
+          </div>
+        </a>
+        <a href="#bangun-datar" onclick="selectShape('persegi')" class="card-pop flex items-center gap-4 bg-white border-2 border-sun/50 hover:border-amber-400 rounded-2xl p-4 shadow-sm">
+          <div class="w-12 h-12 shrink-0 rounded-2xl bg-sun text-navy font-display font-bold text-xl flex items-center justify-center shadow">2</div>
+          <div>
+            <h3 class="font-display font-bold text-lg text-navy">Persegi & Panjang</h3>
+            <p class="text-sm text-slate-500 font-semibold">Si kotak sama & kotak panjang</p>
+          </div>
+        </a>
+        <a href="#bangun-datar" onclick="selectShape('segitiga')" class="card-pop flex items-center gap-4 bg-white border-2 border-orange/40 hover:border-orange rounded-2xl p-4 shadow-sm">
+          <div class="w-12 h-12 shrink-0 rounded-2xl bg-orange text-white font-display font-bold text-xl flex items-center justify-center shadow">3</div>
+          <div>
+            <h3 class="font-display font-bold text-lg text-navy">Segitiga & Jajar Genjang</h3>
+            <p class="text-sm text-slate-500 font-semibold">Hitung alas dan tinggi</p>
+          </div>
+        </a>
+        <a href="#bangun-datar" onclick="selectShape('trapesium')" class="card-pop flex items-center gap-4 bg-white border-2 border-mint/40 hover:border-mint rounded-2xl p-4 shadow-sm">
+          <div class="w-12 h-12 shrink-0 rounded-2xl bg-mint text-white font-display font-bold text-xl flex items-center justify-center shadow">4</div>
+          <div>
+            <h3 class="font-display font-bold text-lg text-navy">Trapesium & Ketupat</h3>
+            <p class="text-sm text-slate-500 font-semibold">Sisi sejajar & diagonal</p>
+          </div>
+        </a>
+        <a href="#bangun-datar" onclick="selectShape('layang')" class="card-pop flex items-center gap-4 bg-white border-2 border-sky/40 hover:border-sky rounded-2xl p-4 shadow-sm">
+          <div class="w-12 h-12 shrink-0 rounded-2xl bg-sky text-white font-display font-bold text-xl flex items-center justify-center shadow">5</div>
+          <div>
+            <h3 class="font-display font-bold text-lg text-navy">Layang-Layang & Lingkaran</h3>
+            <p class="text-sm text-slate-500 font-semibold">Hitung dengan pi (π)</p>
+          </div>
+        </a>
+        <a href="#tabel-sakti" class="card-pop flex items-center gap-4 bg-white border-2 border-purple/40 hover:border-purple rounded-2xl p-4 shadow-sm">
+          <div class="w-12 h-12 shrink-0 rounded-2xl bg-purple text-white font-display font-bold text-xl flex items-center justify-center shadow">6</div>
+          <div>
+            <h3 class="font-display font-bold text-lg text-navy">Tabel Sakti & Kuis</h3>
+            <p class="text-sm text-slate-500 font-semibold">Ringkasan + 3 soal cerita</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ================= 3. KONSEP DASAR: KELILING VS LUAS ================= -->
+    <section id="konsep-dasar" class="scroll-mt-8">
+      <div class="text-center mb-8">
+        <span class="inline-block bg-coral/15 text-coral font-bold text-xs uppercase tracking-wider px-3.5 py-1 rounded-full mb-2">
+          Konsep Dasar
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-navy">Keliling vs Luas</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- Keliling Card -->
+        <div class="card-pop bg-rose-50 border-4 border-coral rounded-3xl p-6 sm:p-8 shadow-md">
+          <div class="flex items-center justify-between gap-4 mb-4">
+            <h3 class="font-display font-bold text-2xl sm:text-3xl text-coral">KELILING (K)</h3>
+            <span class="text-3xl" aria-hidden="true">🚧</span>
+          </div>
+          <p class="text-lg font-extrabold text-navy mb-4">
+            Bayangkan <span class="bg-coral text-white px-2 py-0.5 rounded-lg">PAGAR</span> di tepi kebun!
+          </p>
+          <ul class="space-y-2.5 text-slate-700 font-semibold">
+            <li class="flex items-start gap-2">
+              <span class="text-coral font-bold">•</span>
+              <span>Jumlah semua panjang sisi bagian luar</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-coral font-bold">•</span>
+              <span>Satuan biasa: <strong>mm, cm, m</strong> (tanpa ²)</span>
+            </li>
+          </ul>
+          <div class="mt-6 bg-white rounded-2xl p-4 border-2 border-dashed border-coral flex items-center justify-center">
+            <svg viewBox="0 0 220 90" class="w-48 h-auto">
+              <rect x="35" y="15" width="150" height="60" rx="8" fill="#fff5f5" stroke="#ff6b6b" stroke-width="6" stroke-dasharray="10 6"/>
+              <text x="110" y="50" text-anchor="middle" font-family="Fredoka" font-size="14" fill="#ff6b6b" font-weight="700">PINGGIR (PAGAR)</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Luas Card -->
+        <div class="card-pop bg-sky-50 border-4 border-sky rounded-3xl p-6 sm:p-8 shadow-md">
+          <div class="flex items-center justify-between gap-4 mb-4">
+            <h3 class="font-display font-bold text-2xl sm:text-3xl text-sky-600">LUAS (L)</h3>
+            <span class="text-3xl" aria-hidden="true">🟦</span>
+          </div>
+          <p class="text-lg font-extrabold text-navy mb-4">
+            Bayangkan <span class="bg-sky-500 text-white px-2 py-0.5 rounded-lg">KARPET</span> di dalam ruangan!
+          </p>
+          <ul class="space-y-2.5 text-slate-700 font-semibold">
+            <li class="flex items-start gap-2">
+              <span class="text-sky-600 font-bold">•</span>
+              <span>Besar seluruh permukaan di dalam garis</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-sky-600 font-bold">•</span>
+              <span>Satuan persegi: <strong>cm², m²</strong> (ada angka 2 kecil)</span>
+            </li>
+          </ul>
+          <div class="mt-6 bg-white rounded-2xl p-4 border-2 border-sky-300 flex items-center justify-center">
+            <svg viewBox="0 0 220 90" class="w-48 h-auto">
+              <rect x="35" y="15" width="150" height="60" rx="8" fill="#4cc9f0" stroke="#0284c7" stroke-width="3"/>
+              <text x="110" y="50" text-anchor="middle" font-family="Fredoka" font-size="14" fill="#ffffff" font-weight="700">ISI DALAM (KARPET)</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trik Ingat Banner -->
+      <div class="mt-6 bg-sun/30 border-2 border-sun rounded-2xl p-4 text-center shadow-sm">
+        <p class="font-display font-bold text-lg sm:text-xl text-navy">
+          💡 Trik Ingat: <span class="text-coral">Keliling = pinggir</span>, <span class="text-sky-700">Luas = isi dalam!</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= 4. MATERI INTERAKTIF 8 BANGUN DATAR ================= -->
+    <section id="bangun-datar" class="scroll-mt-8">
+      <div class="text-center mb-6">
+        <span class="inline-block bg-mint/20 text-emerald-800 font-bold text-xs uppercase tracking-wider px-3.5 py-1 rounded-full mb-2">
+          Materi & Kalkulator Mini
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-navy">8 Bangun Datar</h2>
+        <p class="text-slate-600 font-semibold mt-1">Klik salah satu bangun datar untuk melihat rumus, contoh soal, dan mencoba kalkulator interaktif!</p>
+      </div>
+
+      <!-- Shape Tabs -->
+      <div id="shape-tabs" class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-8">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Active Shape Interactive Card -->
+      <div id="shape-detail" class="bg-white rounded-[2rem] border-4 shadow-xl overflow-hidden transition-all duration-300">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- ================= 5. TABEL SAKTI RUMUS ================= -->
+    <section id="tabel-sakti" class="scroll-mt-8">
+      <div class="text-center mb-8">
+        <span class="inline-block bg-purple/20 text-purple-900 font-bold text-xs uppercase tracking-wider px-3.5 py-1 rounded-full mb-2">
+          Ringkasan Super
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-navy">Tabel Sakti Rumus</h2>
+        <p class="text-slate-600 font-semibold mt-1">Contekan pintar sebelum ulangan — simpan baik-baik ya!</p>
+      </div>
+
+      <div class="bg-white rounded-3xl border-4 border-navy/10 shadow-xl overflow-hidden">
+        <div class="table-wrap overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[540px]">
+            <thead>
+              <tr class="bg-navy text-white font-display text-base sm:text-lg">
+                <th class="py-4 px-5">Bangun Datar</th>
+                <th class="py-4 px-5 text-coral">Keliling (K)</th>
+                <th class="py-4 px-5 text-sky">Luas (L)</th>
+              </tr>
+            </thead>
+            <tbody class="font-bold text-slate-700 divide-y divide-slate-100">
+              <tr class="bg-rose-50/50 hover:bg-rose-50">
+                <td class="py-3.5 px-5 flex items-center gap-2">🟥 Persegi</td>
+                <td class="py-3.5 px-5">4 × s</td>
+                <td class="py-3.5 px-5">s × s</td>
+              </tr>
+              <tr class="bg-amber-50/50 hover:bg-amber-50">
+                <td class="py-3.5 px-5 flex items-center gap-2">▬ Persegi Panjang</td>
+                <td class="py-3.5 px-5">2 × (p + l)</td>
+                <td class="py-3.5 px-5">p × l</td>
+              </tr>
+              <tr class="bg-yellow-50/50 hover:bg-yellow-50">
+                <td class="py-3.5 px-5 flex items-center gap-2">🔺 Segitiga</td>
+                <td class="py-3.5 px-5">s₁ + s₂ + s₃</td>
+                <td class="py-3.5 px-5">½ × a × t</td>
+              </tr>
+              <tr class="bg-orange-50/50 hover:bg-orange-50">
+                <td class="py-3.5 px-5 flex items-center gap-2">▱ Jajar Genjang</td>
+                <td class="py-3.5 px-5">2 × (a + b)</td>
+                <td class="py-3.5 px-5">a × t</td>
+              </tr>
+              <tr class="bg-emerald-50/50 hover:bg-emerald-50">
+                <td class="py-3.5 px-5 flex items-center gap-2">⏢ Trapesium</td>
+                <td class="py-3.5 px-5">Jumlah sisi</td>
+                <td class="py-3.5 px-5">½ × (a + b) × t</td>
+              </tr>
+              <tr class="bg-teal-50/50 hover:bg-teal-50">
+                <td class="py-3.5 px-5 flex items-center gap-2">◆ Belah Ketupat</td>
+                <td class="py-3.5 px-5">4 × s</td>
+                <td class="py-3.5 px-5">½ × d₁ × d₂</td>
+              </tr>
+              <tr class="bg-sky-50/50 hover:bg-sky-50">
+                <td class="py-3.5 px-5 flex items-center gap-2">🪁 Layang-Layang</td>
+                <td class="py-3.5 px-5">2 × (a + b)</td>
+                <td class="py-3.5 px-5">½ × d₁ × d₂</td>
+              </tr>
+              <tr class="bg-indigo-50/50 hover:bg-indigo-50">
+                <td class="py-3.5 px-5 flex items-center gap-2">🔵 Lingkaran</td>
+                <td class="py-3.5 px-5">2 × π × r</td>
+                <td class="py-3.5 px-5">π × r × r</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 6. TANTANGAN KUIS ================= -->
+    <section id="kuis" class="scroll-mt-8">
+      <div class="text-center mb-8">
+        <span class="inline-block bg-orange/20 text-orange-800 font-bold text-xs uppercase tracking-wider px-3.5 py-1 rounded-full mb-2">
+          Tantangan Kuis
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-navy">Yuk Uji Kemampuan!</h2>
+        <p class="text-slate-600 font-semibold mt-1">Kerjakan 3 soal cerita di bawah ini, lalu tekan tombol <strong>Cek Jawaban</strong>!</p>
+      </div>
+
+      <div class="space-y-5" id="quiz-container">
+        <!-- Soal 1 -->
+        <div class="bg-white rounded-3xl border-2 border-slate-200 p-6 shadow-sm" id="q-card-1">
+          <div class="flex items-start gap-3">
+            <span class="w-9 h-9 shrink-0 rounded-xl bg-coral text-white font-display font-bold flex items-center justify-center">1</span>
+            <div class="w-full">
+              <h3 class="font-display font-bold text-xl text-navy">Lapangan Voli Mini</h3>
+              <p class="text-slate-700 font-semibold mt-1">Persegi panjang berukuran panjang <strong>12 m</strong> dan lebar <strong>6 m</strong>. Berapa keliling garis lapangan itu?</p>
+              <div class="mt-4 flex flex-wrap items-center gap-3">
+                <input type="number" id="ans-1" placeholder="Isi angka..." class="w-36 px-4 py-2.5 rounded-xl border-2 border-slate-300 focus:border-coral focus:outline-none font-bold text-navy" />
+                <span class="font-bold text-slate-500">m</span>
+              </div>
+              <div id="feedback-1" class="mt-3 hidden rounded-xl p-3 text-sm font-bold"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Soal 2 -->
+        <div class="bg-white rounded-3xl border-2 border-slate-200 p-6 shadow-sm" id="q-card-2">
+          <div class="flex items-start gap-3">
+            <span class="w-9 h-9 shrink-0 rounded-xl bg-sun text-navy font-display font-bold flex items-center justify-center">2</span>
+            <div class="w-full">
+              <h3 class="font-display font-bold text-xl text-navy">Potongan Pizza</h3>
+              <p class="text-slate-700 font-semibold mt-1">Sepotong pizza segitiga beralas <strong>10 cm</strong> dan tinggi <strong>12 cm</strong>. Berapa luas permukaan pizza itu?</p>
+              <div class="mt-4 flex flex-wrap items-center gap-3">
+                <input type="number" id="ans-2" placeholder="Isi angka..." class="w-36 px-4 py-2.5 rounded-xl border-2 border-slate-300 focus:border-amber-400 focus:outline-none font-bold text-navy" />
+                <span class="font-bold text-slate-500">cm²</span>
+              </div>
+              <div id="feedback-2" class="mt-3 hidden rounded-xl p-3 text-sm font-bold"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Soal 3 -->
+        <div class="bg-white rounded-3xl border-2 border-slate-200 p-6 shadow-sm" id="q-card-3">
+          <div class="flex items-start gap-3">
+            <span class="w-9 h-9 shrink-0 rounded-xl bg-sky text-white font-display font-bold flex items-center justify-center">3</span>
+            <div class="w-full">
+              <h3 class="font-display font-bold text-xl text-navy">Jam Dinding Bundar</h3>
+              <p class="text-slate-700 font-semibold mt-1">Jam dinding kelas berbentuk lingkaran berjari-jari <strong>7 cm</strong>. Berapa luas permukaannya? (π = 22/7)</p>
+              <div class="mt-4 flex flex-wrap items-center gap-3">
+                <input type="number" id="ans-3" placeholder="Isi angka..." class="w-36 px-4 py-2.5 rounded-xl border-2 border-slate-300 focus:border-sky focus:outline-none font-bold text-navy" />
+                <span class="font-bold text-slate-500">cm²</span>
+              </div>
+              <div id="feedback-3" class="mt-3 hidden rounded-xl p-3 text-sm font-bold"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-4">
+        <button onclick="checkQuiz()" class="bg-mint hover:bg-emerald-500 text-white font-display font-bold text-lg px-8 py-3.5 rounded-full shadow-lg shadow-mint/30 transition transform hover:scale-105 active:scale-95">
+          ✅ Cek Jawaban
+        </button>
+        <button onclick="resetQuiz()" class="bg-slate-200 hover:bg-slate-300 text-navy font-display font-bold text-lg px-6 py-3.5 rounded-full transition">
+          🔄 Ulangi Kuis
+        </button>
+      </div>
+
+      <!-- Score Banner -->
+      <div id="score-banner" class="hidden mt-6 rounded-3xl p-6 text-center shadow-md border-4"></div>
+    </section>
+
+  </main>
+
+  <!-- ================= 7. PENUTUP ================= -->
+  <footer class="bg-navy text-white mt-12 rounded-t-[2.5rem] overflow-hidden relative pb-12">
+    <!-- Bunting Flags SVG -->
+    <svg viewBox="0 0 1200 75" class="w-full h-14 sm:h-16" preserveAspectRatio="none">
+      <path d="M0 10 Q300 45 600 10 Q900 45 1200 10" stroke="#ffd166" stroke-width="3" fill="none"/>
+      <polygon points="40,14 90,19 62,56" fill="#ff6b6b"/>
+      <polygon points="120,21 170,25 144,62" fill="#ffd166"/>
+      <polygon points="200,26 250,27 226,64" fill="#4cc9f0"/>
+      <polygon points="280,27 330,26 306,63" fill="#38d39f"/>
+      <polygon points="360,25 410,22 387,59" fill="#ff9f43"/>
+      <polygon points="440,21 490,16 468,54" fill="#a29bfe"/>
+      <polygon points="520,14 570,11 547,48" fill="#ff6b6b"/>
+      <polygon points="620,12 670,16 643,53" fill="#ffd166"/>
+      <polygon points="700,19 750,23 724,60" fill="#4cc9f0"/>
+      <polygon points="780,25 830,27 806,64" fill="#38d39f"/>
+      <polygon points="860,27 910,26 886,63" fill="#ff9f43"/>
+      <polygon points="940,25 990,21 967,58" fill="#a29bfe"/>
+      <polygon points="1020,19 1070,15 1047,52" fill="#ff6b6b"/>
+      <polygon points="1100,14 1150,10 1127,47" fill="#ffd166"/>
+    </svg>
+
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center mt-4">
+      <h2 class="text-3xl sm:text-4xl font-bold text-sun">Yeay! Kamu Hebat!</h2>
+      <p class="text-slate-200 font-semibold mt-2 text-lg">3 Jurus Jitu Jagoan Bangun Datar</p>
+
+      <div class="grid sm:grid-cols-3 gap-4 mt-8 text-left">
+        <div class="bg-navyLight border border-white/10 rounded-2xl p-5">
+          <div class="w-9 h-9 rounded-full bg-coral text-white font-display font-bold flex items-center justify-center mb-3">1</div>
+          <p class="font-bold text-white">Gambar dulu bentuk bangun datarnya supaya jelas.</p>
+        </div>
+        <div class="bg-navyLight border border-white/10 rounded-2xl p-5">
+          <div class="w-9 h-9 rounded-full bg-sun text-navy font-display font-bold flex items-center justify-center mb-3">2</div>
+          <p class="font-bold text-white">Tulis rumusnya, lalu masukkan angka pelan-pelan.</p>
+        </div>
+        <div class="bg-navyLight border border-white/10 rounded-2xl p-5">
+          <div class="w-9 h-9 rounded-full bg-sky text-navy font-display font-bold flex items-center justify-center mb-3">3</div>
+          <p class="font-bold text-white">Cek satuan: cm/m (Keliling) & cm²/m² (Luas).</p>
+        </div>
+      </div>
+
+      <!-- Trophy & Mascots SVG -->
+      <div class="mt-8 flex justify-center">
+        <svg viewBox="0 0 360 120" class="w-72 h-auto">
+          <!-- Red Square cheering -->
+          <g transform="translate(30, 38)">
+            <rect x="0" y="0" width="52" height="52" rx="10" fill="#ff5d6c"/>
+            <circle cx="17" cy="24" r="3.2" fill="#2d1418"/>
+            <circle cx="35" cy="24" r="3.2" fill="#2d1418"/>
+            <path d="M21 31 Q26 37 31 31" stroke="#2d1418" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <path d="M52 24 L66 10" stroke="#ff5d6c" stroke-width="5" stroke-linecap="round"/>
+          </g>
+          <!-- Trophy -->
+          <g transform="translate(132, 12)">
+            <path d="M20 18 Q0 18 4 38 Q8 52 22 50" stroke="#ffd166" stroke-width="6" fill="none"/>
+            <path d="M76 18 Q96 18 92 38 Q88 52 74 50" stroke="#ffd166" stroke-width="6" fill="none"/>
+            <path d="M18 10 L78 10 L70 50 Q66 72 48 72 Q30 72 26 50 Z" fill="#ffd166" stroke="#e0a82e" stroke-width="2"/>
+            <rect x="42" y="72" width="12" height="16" fill="#e0a82e"/>
+            <rect x="28" y="88" width="40" height="12" rx="4" fill="#ffd166"/>
+            <path d="M48 26 l3 8 l8 1 l-6 5 l2 8 l-7-4 l-7 4 l2-8 l-6-5 l8-1z" fill="#fff7d6"/>
+          </g>
+          <!-- Blue Circle cheering -->
+          <g transform="translate(278, 38)">
+            <circle cx="26" cy="26" r="26" fill="#4cc9f0"/>
+            <circle cx="17" cy="24" r="3.2" fill="#0d2a38"/>
+            <circle cx="35" cy="24" r="3.2" fill="#0d2a38"/>
+            <path d="M21 31 Q26 37 31 31" stroke="#0d2a38" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <path d="M0 24 L-14 10" stroke="#4cc9f0" stroke-width="5" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+
+      <p class="mt-4 text-xs sm:text-sm text-slate-400 font-bold tracking-wider uppercase">
+        MyRumath • Seri Bangun Datar SD
+      </p>
+    </div>
+  </footer>
+
+  <!-- ================= JAVASCRIPT ================= -->
+  <script>
+    const shapes = [
+      {
+        id: 'persegi',
+        name: 'Persegi',
+        nickname: 'Si Kotak Sama Sisi',
+        traits: '4 sisi sama & 4 sudut siku-siku (90°)',
+        color: '#ff6b6b',
+        bgSoft: 'bg-rose-50',
+        border: 'border-coral',
+        badge: 'bg-coral text-white',
+        rumusK: '4 × s',
+        rumusL: 's × s',
+        exampleTitle: 'Bingkai Foto Raka',
+        exampleText: 'Bingkai foto persegi punya sisi 20 cm.',
+        exampleCalc: '• K = 4 × 20 = 80 cm<br>• L = 20 × 20 = 400 cm²',
+        tip: 'Semua sisinya sama panjang, jadi tinggal dikali 4 untuk keliling!',
+        unit: 'cm',
+        fields: [
+          { key: 's', label: 'Sisi (s)', defaultVal: 20, min: 1 }
+        ],
+        calc: (v) => {
+          const K = 4 * v.s;
+          const L = v.s * v.s;
+          return {
+            K: `${K} cm`,
+            L: `${L} cm²`,
+            stepK: `4 × ${v.s} = ${K} cm`,
+            stepL: `${v.s} × ${v.s} = ${L} cm²`
+          };
+        },
+        svg: `<svg viewBox="0 0 180 150" class="w-44 h-auto">
+                <rect x="35" y="20" width="110" height="110" rx="16" fill="#ff6b6b" stroke="#d93b4b" stroke-width="4"/>
+                <circle cx="70" cy="68" r="5" fill="#2d1418"/>
+                <circle cx="110" cy="68" r="5" fill="#2d1418"/>
+                <path d="M80 82 Q90 94 100 82" stroke="#2d1418" stroke-width="4" stroke-linecap="round" fill="none"/>
+                <text x="90" y="146" text-anchor="middle" font-family="Fredoka" font-size="14" fill="#d93b4b" font-weight="700">sisi (s)</text>
+              </svg>`
+      },
+      {
+        id: 'persegi-panjang',
+        name: 'Persegi Panjang',
+        nickname: 'Si Kotak Panjang',
+        traits: '2 pasang sisi sejajar sama panjang',
+        color: '#f59e0b',
+        bgSoft: 'bg-amber-50',
+        border: 'border-amber-400',
+        badge: 'bg-amber-500 text-white',
+        rumusK: '2 × (p + l)',
+        rumusL: 'p × l',
+        exampleTitle: 'Buku Tulis Sinta',
+        exampleText: 'Buku tulis panjang 21 cm dan lebar 16 cm.',
+        exampleCalc: '• K = 2 × (21 + 16) = 2 × 37 = 74 cm<br>• L = 21 × 16 = 336 cm²',
+        tip: 'Tips: Hitung di dalam kurung dulu ya!',
+        unit: 'cm',
+        fields: [
+          { key: 'p', label: 'Panjang (p)', defaultVal: 21, min: 1 },
+          { key: 'l', label: 'Lebar (l)', defaultVal: 16, min: 1 }
+        ],
+        calc: (v) => {
+          const sum = v.p + v.l;
+          const K = 2 * sum;
+          const L = v.p * v.l;
+          return {
+            K: `${K} cm`,
+            L: `${L} cm²`,
+            stepK: `2 × (${v.p} + ${v.l}) = 2 × ${sum} = ${K} cm`,
+            stepL: `${v.p} × ${v.l} = ${L} cm²`
+          };
+        },
+        svg: `<svg viewBox="0 0 200 150" class="w-48 h-auto">
+                <rect x="20" y="32" width="160" height="86" rx="14" fill="#ffd166" stroke="#d97706" stroke-width="4"/>
+                <circle cx="78" cy="70" r="5" fill="#451a03"/>
+                <circle cx="122" cy="70" r="5" fill="#451a03"/>
+                <path d="M90 83 Q100 94 110 83" stroke="#451a03" stroke-width="4" stroke-linecap="round" fill="none"/>
+                <text x="100" y="138" text-anchor="middle" font-family="Fredoka" font-size="13" fill="#b45309" font-weight="700">panjang (p)</text>
+              </svg>`
+      },
+      {
+        id: 'segitiga',
+        name: 'Segitiga',
+        nickname: 'Si Tiga Sudut Ceria',
+        traits: 'Jumlah ketiga sudut = 180°',
+        color: '#eab308',
+        bgSoft: 'bg-yellow-50',
+        border: 'border-yellow-400',
+        badge: 'bg-yellow-500 text-navy',
+        rumusK: 's₁ + s₂ + s₃',
+        rumusL: '½ × a × t',
+        exampleTitle: 'Bendera Hias Kelas',
+        exampleText: 'Bendera segitiga alas 12 cm, tinggi 10 cm.',
+        exampleCalc: '• L = ½ × 12 × 10 = 60 cm²',
+        tip: 'Ingat: Tinggi (t) selalu tegak lurus alas!',
+        unit: 'cm',
+        fields: [
+          { key: 'a', label: 'Alas (a)', defaultVal: 12, min: 1 },
+          { key: 't', label: 'Tinggi (t)', defaultVal: 10, min: 1 },
+          { key: 's1', label: 'Sisi 1 (s₁)', defaultVal: 12, min: 1 },
+          { key: 's2', label: 'Sisi 2 (s₂)', defaultVal: 10, min: 1 },
+          { key: 's3', label: 'Sisi 3 (s₃)', defaultVal: 10, min: 1 }
+        ],
+        calc: (v) => {
+          const K = v.s1 + v.s2 + v.s3;
+          const L = 0.5 * v.a * v.t;
+          return {
+            K: `${K} cm`,
+            L: `${L} cm²`,
+            stepK: `${v.s1} + ${v.s2} + ${v.s3} = ${K} cm`,
+            stepL: `½ × ${v.a} × ${v.t} = ${L} cm²`
+          };
+        },
+        svg: `<svg viewBox="0 0 180 150" class="w-44 h-auto">
+                <path d="M90 16 L158 124 Q162 132 152 132 L28 132 Q18 132 22 124 Z" fill="#ffd166" stroke="#ca8a04" stroke-width="4" stroke-linejoin="round"/>
+                <line x1="90" y1="22" x2="90" y2="132" stroke="#ca8a04" stroke-width="2.5" stroke-dasharray="5 4"/>
+                <circle cx="72" cy="86" r="4.5" fill="#422006"/>
+                <circle cx="108" cy="86" r="4.5" fill="#422006"/>
+                <path d="M82 98 Q90 107 98 98" stroke="#422006" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+              </svg>`
+      },
+      {
+        id: 'jajar-genjang',
+        name: 'Jajar Genjang',
+        nickname: 'Si Miring Rapi',
+        traits: 'Sisi berhadapan sejajar & sama panjang',
+        color: '#ff9f43',
+        bgSoft: 'bg-orange-50',
+        border: 'border-orange',
+        badge: 'bg-orange text-white',
+        rumusK: '2 × (a + b)',
+        rumusL: 'a × t',
+        exampleTitle: 'Taman Sekolah',
+        exampleText: 'Taman berbentuk jajar genjang dengan alas 8 m dan tinggi 5 m.',
+        exampleCalc: '• L = 8 × 5 = 40 m²',
+        tip: 'Unik: Kalau dipotong & digeser, bentuknya jadi persegi panjang!',
+        unit: 'm',
+        fields: [
+          { key: 'a', label: 'Alas (a)', defaultVal: 8, min: 1 },
+          { key: 'b', label: 'Sisi Miring (b)', defaultVal: 6, min: 1 },
+          { key: 't', label: 'Tinggi (t)', defaultVal: 5, min: 1 }
+        ],
+        calc: (v) => {
+          const K = 2 * (v.a + v.b);
+          const L = v.a * v.t;
+          return {
+            K: `${K} m`,
+            L: `${L} m²`,
+            stepK: `2 × (${v.a} + ${v.b}) = ${K} m`,
+            stepL: `${v.a} × ${v.t} = ${L} m²`
+          };
+        },
+        svg: `<svg viewBox="0 0 200 150" class="w-48 h-auto">
+                <polygon points="48,30 182,30 152,120 18,120" fill="#ff9f43" stroke="#d97706" stroke-width="4" stroke-linejoin="round"/>
+                <circle cx="88" cy="70" r="4.5" fill="#451a03"/>
+                <circle cx="122" cy="70" r="4.5" fill="#451a03"/>
+                <path d="M97 82 Q105 91 113 82" stroke="#451a03" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+              </svg>`
+      },
+      {
+        id: 'trapesium',
+        name: 'Trapesium',
+        nickname: 'Si Atap Rumah Unik',
+        traits: 'Punya 1 pasang sisi sejajar',
+        color: '#38d39f',
+        bgSoft: 'bg-emerald-50',
+        border: 'border-mint',
+        badge: 'bg-mint text-white',
+        rumusK: 'Jumlah sisi',
+        rumusL: '½ × (a + b) × t',
+        exampleTitle: 'Meja Belajar Dita',
+        exampleText: 'Sisi sejajar a = 60 cm, b = 40 cm, tinggi 30 cm.',
+        exampleCalc: '• Langkah 1: 60 + 40 = 100 cm<br>• Langkah 2: ½ × 100 × 30 = 1.500 cm²',
+        tip: 'Jumlahkan dulu sisi atas dan sisi bawahnya ya!',
+        unit: 'cm',
+        fields: [
+          { key: 'a', label: 'Sisi Atas (a)', defaultVal: 60, min: 1 },
+          { key: 'b', label: 'Sisi Bawah (b)', defaultVal: 40, min: 1 },
+          { key: 't', label: 'Tinggi (t)', defaultVal: 30, min: 1 }
+        ],
+        calc: (v) => {
+          const sum = v.a + v.b;
+          const L = 0.5 * sum * v.t;
+          return {
+            K: 'Jumlah semua sisi',
+            L: `${L.toLocaleString('id-ID')} cm²`,
+            stepK: 'Tambahkan keempat sisinya',
+            stepL: `½ × (${v.a} + ${v.b}) × ${v.t} = ${L.toLocaleString('id-ID')} cm²`
+          };
+        },
+        svg: `<svg viewBox="0 0 200 150" class="w-48 h-auto">
+                <polygon points="55,30 145,30 180,120 20,120" fill="#38d39f" stroke="#059669" stroke-width="4" stroke-linejoin="round"/>
+                <circle cx="82" cy="70" r="4.5" fill="#064e3b"/>
+                <circle cx="118" cy="70" r="4.5" fill="#064e3b"/>
+                <path d="M92 84 Q100 92 108 84" stroke="#064e3b" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+              </svg>`
+      },
+      {
+        id: 'belah-ketupat',
+        name: 'Belah Ketupat',
+        nickname: 'Si Ketupat Lebaran',
+        traits: '4 sisi sama, diagonal tegak lurus',
+        color: '#14b8a6',
+        bgSoft: 'bg-teal-50',
+        border: 'border-teal-400',
+        badge: 'bg-teal-500 text-white',
+        rumusK: '4 × s',
+        rumusL: '½ × d₁ × d₂',
+        exampleTitle: 'Ketupat Kertas',
+        exampleText: 'Hiasan ketupat punya diagonal d₁ = 16 cm dan d₂ = 12 cm.',
+        exampleCalc: '• L = ½ × 16 × 12 = 96 cm²',
+        tip: 'Tips: Diagonal adalah garis silang di tengah bangun!',
+        unit: 'cm',
+        fields: [
+          { key: 's', label: 'Sisi (s)', defaultVal: 10, min: 1 },
+          { key: 'd1', label: 'Diagonal 1 (d₁)', defaultVal: 16, min: 1 },
+          { key: 'd2', label: 'Diagonal 2 (d₂)', defaultVal: 12, min: 1 }
+        ],
+        calc: (v) => {
+          const K = 4 * v.s;
+          const L = 0.5 * v.d1 * v.d2;
+          return {
+            K: `${K} cm`,
+            L: `${L} cm²`,
+            stepK: `4 × ${v.s} = ${K} cm`,
+            stepL: `½ × ${v.d1} × ${v.d2} = ${L} cm²`
+          };
+        },
+        svg: `<svg viewBox="0 0 180 150" class="w-44 h-auto">
+                <polygon points="90,14 156,75 90,136 24,75" fill="#2dd4bf" stroke="#0d9488" stroke-width="4" stroke-linejoin="round"/>
+                <line x1="90" y1="14" x2="90" y2="136" stroke="#0f766e" stroke-width="2" stroke-dasharray="5 4"/>
+                <line x1="24" y1="75" x2="156" y2="75" stroke="#0f766e" stroke-width="2" stroke-dasharray="5 4"/>
+                <circle cx="72" cy="70" r="4.5" fill="#134e4a"/>
+                <circle cx="108" cy="70" r="4.5" fill="#134e4a"/>
+                <path d="M82 84 Q90 92 98 84" stroke="#134e4a" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+              </svg>`
+      },
+      {
+        id: 'layang',
+        name: 'Layang-Layang',
+        nickname: 'Si Tinggi Melayang',
+        traits: '2 pasang sisi berdekatan sama',
+        color: '#a29bfe',
+        bgSoft: 'bg-indigo-50',
+        border: 'border-purple',
+        badge: 'bg-purple text-white',
+        rumusK: '2 × (a + b)',
+        rumusL: '½ × d₁ × d₂',
+        exampleTitle: 'Layang-Layang Budi',
+        exampleText: 'Layang-layang Budi punya d₁ = 40 cm dan d₂ = 30 cm.',
+        exampleCalc: '• L = ½ × 40 × 30 = 600 cm²',
+        tip: 'Asyik: Rumus luasnya kembar dengan Belah Ketupat!',
+        unit: 'cm',
+        fields: [
+          { key: 'a', label: 'Sisi Pendek (a)', defaultVal: 20, min: 1 },
+          { key: 'b', label: 'Sisi Panjang (b)', defaultVal: 30, min: 1 },
+          { key: 'd1', label: 'Diagonal 1 (d₁)', defaultVal: 40, min: 1 },
+          { key: 'd2', label: 'Diagonal 2 (d₂)', defaultVal: 30, min: 1 }
+        ],
+        calc: (v) => {
+          const K = 2 * (v.a + v.b);
+          const L = 0.5 * v.d1 * v.d2;
+          return {
+            K: `${K} cm`,
+            L: `${L} cm²`,
+            stepK: `2 × (${v.a} + ${v.b}) = ${K} cm`,
+            stepL: `½ × ${v.d1} × ${v.d2} = ${L} cm²`
+          };
+        },
+        svg: `<svg viewBox="0 0 180 150" class="w-44 h-auto">
+                <polygon points="90,10 144,58 90,140 36,58" fill="#a29bfe" stroke="#6c5ce7" stroke-width="4" stroke-linejoin="round"/>
+                <line x1="90" y1="10" x2="90" y2="140" stroke="#4c1d95" stroke-width="2" stroke-dasharray="5 4"/>
+                <line x1="36" y1="58" x2="144" y2="58" stroke="#4c1d95" stroke-width="2" stroke-dasharray="5 4"/>
+                <circle cx="74" cy="54" r="4.5" fill="#1e1b4b"/>
+                <circle cx="106" cy="54" r="4.5" fill="#1e1b4b"/>
+                <path d="M82 68 Q90 76 98 68" stroke="#1e1b4b" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+              </svg>`
+      },
+      {
+        id: 'lingkaran',
+        name: 'Lingkaran',
+        nickname: 'Si Bulat Tanpa Sudut',
+        traits: 'π = 22/7 (kelipatan 7) atau 3,14',
+        color: '#4cc9f0',
+        bgSoft: 'bg-sky-50',
+        border: 'border-sky',
+        badge: 'bg-sky text-navy',
+        rumusK: '2 × π × r',
+        rumusL: 'π × r × r',
+        exampleTitle: 'Piring Kue Bundar',
+        exampleText: 'Piring kue punya jari-jari r = 14 cm.',
+        exampleCalc: '• K = 2 × 22/7 × 14 = 88 cm<br>• L = 22/7 × 14 × 14 = 616 cm²',
+        tip: 'Kalau jari-jari (r) bisa dibagi 7, pakai π = 22/7 biar gampang!',
+        unit: 'cm',
+        fields: [
+          { key: 'r', label: 'Jari-jari (r)', defaultVal: 14, min: 1 }
+        ],
+        calc: (v) => {
+          const isMult7 = v.r % 7 === 0;
+          const piLabel = isMult7 ? '22/7' : '3,14';
+          const piVal = isMult7 ? (22 / 7) : 3.14;
+          const K = Number((2 * piVal * v.r).toFixed(2));
+          const L = Number((piVal * v.r * v.r).toFixed(2));
+          return {
+            K: `${K} cm`,
+            L: `${L} cm²`,
+            stepK: `2 × ${piLabel} × ${v.r} = ${K} cm`,
+            stepL: `${piLabel} × ${v.r} × ${v.r} = ${L} cm²`
+          };
+        },
+        svg: `<svg viewBox="0 0 180 150" class="w-44 h-auto">
+                <circle cx="90" cy="75" r="56" fill="#4cc9f0" stroke="#0284c7" stroke-width="4"/>
+                <circle cx="72" cy="68" r="5" fill="#082f49"/>
+                <circle cx="108" cy="68" r="5" fill="#082f49"/>
+                <path d="M80 82 Q90 94 100 82" stroke="#082f49" stroke-width="4" stroke-linecap="round" fill="none"/>
+                <ellipse cx="66" cy="44" rx="14" ry="6" fill="#bae6fd" opacity="0.6" transform="rotate(-25 66 44)"/>
+              </svg>`
+      }
+    ];
+
+    let activeShapeId = 'persegi';
+
+    function renderTabs() {
+      const container = document.getElementById('shape-tabs');
+      container.innerHTML = shapes.map(s => {
+        const isActive = s.id === activeShapeId;
+        return `
+          <button
+            onclick="selectShape('${s.id}')"
+            class="px-4 py-2 rounded-full font-display font-bold text-sm sm:text-base transition transform active:scale-95 border-2
+            ${isActive ? 'bg-navy text-white border-navy shadow-md scale-105' : 'bg-white text-slate-700 border-slate-200 hover:border-navy/40'}"
+          >
+            ${s.name}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectShape(id) {
+      activeShapeId = id;
+      renderTabs();
+      renderShapeDetail();
+    }
+
+    function renderShapeDetail() {
+      const s = shapes.find(item => item.id === activeShapeId);
+      const container = document.getElementById('shape-detail');
+      container.className = `rounded-[2rem] border-4 ${s.border} ${s.bgSoft} shadow-xl overflow-hidden transition-all duration-300`;
+
+      const initialVals = {};
+      s.fields.forEach(f => initialVals[f.key] = f.defaultVal);
+      const res = s.calc(initialVals);
+
+      const inputsHtml = s.fields.map(f => `
+        <label class="block">
+          <span class="text-xs font-bold uppercase tracking-wide text-slate-600">${f.label}</span>
+          <input
+            type="number"
+            min="${f.min}"
+            value="${f.defaultVal}"
+            data-key="${f.key}"
+            oninput="updateCalc()"
+            class="calc-input mt-1 w-full px-3.5 py-2 rounded-xl border-2 border-slate-300 focus:border-navy focus:outline-none font-bold text-navy bg-white"
+          />
+        </label>
+      `).join('');
+
+      container.innerHTML = `
+        <div class="p-6 sm:p-8 lg:p-10 grid lg:grid-cols-12 gap-8 items-center">
+          <!-- Left: Mascot & Info -->
+          <div class="lg:col-span-5 text-center lg:text-left flex flex-col items-center lg:items-start">
+            <span class="inline-block px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider ${s.badge} mb-3">
+              ${s.nickname}
+            </span>
+            <h3 class="font-display font-bold text-3xl sm:text-4xl text-navy">${s.name}</h3>
+            <p class="text-slate-700 font-bold mt-1">${s.traits}</p>
+            <div class="my-5 flex justify-center w-full">${s.svg}</div>
+            <div class="w-full bg-white/80 rounded-2xl p-4 border-2 border-white shadow-sm text-left">
+              <p class="font-display font-bold text-sm text-navy">💡 ${s.tip}</p>
+            </div>
+          </div>
+
+          <!-- Right: Formulas, Example & Mini Calculator -->
+          <div class="lg:col-span-7 space-y-5">
+            <!-- Rumus Box -->
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div class="bg-white rounded-2xl p-4 border-2 border-coral/40 shadow-sm text-center">
+                <p class="text-xs font-extrabold text-coral uppercase tracking-wider">Keliling (K)</p>
+                <p class="font-display font-bold text-2xl text-navy mt-1">${s.rumusK}</p>
+              </div>
+              <div class="bg-white rounded-2xl p-4 border-2 border-sky/50 shadow-sm text-center">
+                <p class="text-xs font-extrabold text-sky-600 uppercase tracking-wider">Luas (L)</p>
+                <p class="font-display font-bold text-2xl text-navy mt-1">${s.rumusL}</p>
+              </div>
+            </div>
+
+            <!-- Contoh Soal -->
+            <div class="bg-white rounded-2xl p-5 border-2 border-slate-200/80 shadow-sm">
+              <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Contoh Soal Cerita</p>
+              <h4 class="font-display font-bold text-lg text-navy mt-0.5">${s.exampleTitle}</h4>
+              <p class="text-slate-700 font-semibold mt-1">${s.exampleText}</p>
+              <p class="mt-2 font-bold text-emerald-700 bg-emerald-50 rounded-xl p-3 text-sm leading-relaxed">
+                ${s.exampleCalc}
+              </p>
+            </div>
+
+            <!-- Kalkulator Mini Interaktif -->
+            <div class="bg-navy text-white rounded-2xl p-5 shadow-md">
+              <h4 class="font-display font-bold text-lg text-sun flex items-center gap-2">
+                🧮 Kalkulator Mini ${s.name}
+              </h4>
+              <p class="text-xs text-slate-300 font-semibold mb-4">Ubah angka di bawah untuk melihat hasil & langkah hitungnya!</p>
+
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-4">
+                ${inputsHtml}
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-3 bg-navyLight rounded-xl p-4 border border-white/10">
+                <div>
+                  <span class="text-xs text-coral font-bold uppercase">Hasil Keliling (K)</span>
+                  <div id="calc-k" class="font-display font-bold text-xl text-white">${res.K}</div>
+                  <div id="step-k" class="text-xs text-slate-300 font-semibold mt-0.5">${res.stepK}</div>
+                </div>
+                <div>
+                  <span class="text-xs text-sky font-bold uppercase">Hasil Luas (L)</span>
+                  <div id="calc-l" class="font-display font-bold text-xl text-white">${res.L}</div>
+                  <div id="step-l" class="text-xs text-slate-300 font-semibold mt-0.5">${res.stepL}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateCalc() {
+      const s = shapes.find(item => item.id === activeShapeId);
+      const vals = {};
+      document.querySelectorAll('.calc-input').forEach(inp => {
+        const n = parseFloat(inp.value);
+        vals[inp.dataset.key] = isNaN(n) || n < 0 ? 0 : n;
+      });
+      const res = s.calc(vals);
+      document.getElementById('calc-k').textContent = res.K;
+      document.getElementById('calc-l').textContent = res.L;
+      document.getElementById('step-k').textContent = res.stepK;
+      document.getElementById('step-l').textContent = res.stepL;
+    }
+
+    // ================= QUIZ LOGIC =================
+    const quizAnswers = [
+      { id: 1, ans: 36, exp: 'Benar! K = 2 × (12 + 6) = 2 × 18 = 36 m.' },
+      { id: 2, ans: 60, exp: 'Benar! L = ½ × 10 × 12 = 5 × 12 = 60 cm².' },
+      { id: 3, ans: 154, exp: 'Benar! L = 22/7 × 7 × 7 = 22 × 7 = 154 cm².' }
+    ];
+
+    function checkQuiz() {
+      let score = 0;
+      quizAnswers.forEach(q => {
+        const input = document.getElementById(`ans-${q.id}`);
+        const fb = document.getElementById(`feedback-${q.id}`);
+        const userVal = parseFloat(input.value);
+        fb.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-800', 'bg-rose-100', 'text-rose-800');
+
+        if (userVal === q.ans) {
+          score++;
+          fb.classList.add('bg-emerald-100', 'text-emerald-800');
+          fb.innerHTML = `🎉 ${q.exp}`;
+        } else {
+          fb.classList.add('bg-rose-100', 'text-rose-800');
+          fb.innerHTML = `🤔 Belum tepat! Jawaban yang benar adalah <strong>${q.ans}</strong>. Pembahasan: ${q.exp.replace('Benar! ', '')}`;
+        }
+      });
+
+      const banner = document.getElementById('score-banner');
+      banner.classList.remove('hidden', 'bg-emerald-50', 'border-mint', 'bg-amber-50', 'border-sun');
+      if (score === 3) {
+        banner.classList.add('bg-emerald-50', 'border-mint');
+        banner.innerHTML = `
+          <h3 class="font-display font-bold text-3xl text-emerald-700">🏆 Skor 3/3? Kamu Jagoan MyRumath!</h3>
+          <p class="text-slate-700 font-bold mt-1">Semua jawabanmu benar. Hebat sekali!</p>
+        `;
+        launchConfetti();
+      } else {
+        banner.classList.add('bg-amber-50', 'border-sun');
+        banner.innerHTML = `
+          <h3 class="font-display font-bold text-2xl text-amber-800">⭐ Skor Kamu: ${score}/3</h3>
+          <p class="text-slate-700 font-semibold mt-1">Jangan menyerah! Baca pembahasannya dan coba lagi ya.</p>
+        `;
+      }
+    }
+
+    function resetQuiz() {
+      quizAnswers.forEach(q => {
+        document.getElementById(`ans-${q.id}`).value = '';
+        document.getElementById(`feedback-${q.id}`).classList.add('hidden');
+      });
+      document.getElementById('score-banner').classList.add('hidden');
+    }
+
+    function launchConfetti() {
+      const colors = ['#ff6b6b', '#ffd166', '#4cc9f0', '#38d39f', '#a29bfe', '#ff9f43'];
+      for (let i = 0; i < 60; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.style.left = Math.random() * 100 + 'vw';
+        piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.animationDuration = (Math.random() * 2 + 2.2) + 's';
+        piece.style.animationDelay = (Math.random() * 0.5) + 's';
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 4500);
+      }
+    }
+
+    // Initialize
+    renderTabs();
+    renderShapeDetail();
+  </script>
+</body>
+</html>
